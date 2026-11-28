@@ -290,7 +290,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.03
 
 /* faq */
 .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 90px); }
-.faq-grid h2 { position: sticky; top: 100px; align-self: start; }
+.faq-side { position: sticky; top: 100px; align-self: start; display: grid; gap: 18px; justify-items: start; }
+.faq-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.faq-side .lead { max-width: 24rem; }
 details { border-bottom: 1px solid #14493a; padding: 22px 0; }
 details:first-child { border-top: 1px solid #14493a; }
 summary { cursor: pointer; font: 800 1.25rem var(--display); letter-spacing: -.02em; list-style: none; display: flex; justify-content: space-between; gap: 18px; }
@@ -340,7 +342,7 @@ details a { color: var(--bell); }
   .bento { grid-template-columns: 1fr; }
   .bento .tile { grid-column: auto !important; grid-row: auto !important; }
   .join-grid, .faq-grid { grid-template-columns: 1fr; }
-  .fourteen, .faq-grid h2 { position: static; }
+  .fourteen, .faq-side { position: static; }
   .tests { grid-template-columns: 1fr; }
 }
 
