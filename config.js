@@ -68,33 +68,37 @@ const UPDATES = {
   ],
 };
 
-// Roadmap table shown in the Updates dialog. free / premium: true = included, false = not included, or a short text.
+// Free vs Premium roadmap, shown on the page. free / premium: true = included, false = not included, or a short text.
+// Free is supported by small ads. Premium removes the ads and adds power tools. Reminders themselves are always free.
 const ROADMAP = [
   { stage: "Available now", rows: [
-    { name: "Unlimited reminders, priorities, snooze", free: true, premium: true },
+    { name: "Unlimited reminders, priorities and snooze", free: true, premium: true },
     { name: "Daily and weekly repeat", free: true, premium: true },
     { name: "Voice reading, Pingo speaks the reminder", free: true, premium: true },
     { name: "Templates and adding a task by voice", free: true, premium: true },
-    { name: "Home widget, Focus timer, quiet hours", free: true, premium: true },
-    { name: "Backup and restore, progress", free: true, premium: true },
+    { name: "Home widget, Focus timer and quiet hours", free: true, premium: true },
+    { name: "Backup and restore to a file", free: true, premium: true },
+    { name: "Progress and streaks", free: true, premium: true },
     { name: "Custom repeat, every N days", free: false, premium: true },
   ] },
   { stage: "Next build", rows: [
     { name: "Work days only, for example Mon to Fri", free: true, premium: true },
-    { name: "Update available card inside the app", free: true, premium: true },
+    { name: "Update card inside the app", free: true, premium: true },
+  ] },
+  { stage: "Before public launch", rows: [
+    { name: "Ads", free: "Small banner", premium: "No ads" },
   ] },
   { stage: "In 2 to 3 months", rows: [
     { name: "Vacation mode, pause all reminders", free: true, premium: true },
     { name: "Search, tags and lists", free: true, premium: true },
+    { name: "Subtasks and checklists", free: true, premium: true },
     { name: "Week and calendar view", free: true, premium: true },
-    { name: "Automatic backup to Google Drive", free: true, premium: true },
     { name: "Hindi and Hinglish app", free: true, premium: true },
-    { name: "Ads", free: "Few, small", premium: "None" },
+    { name: "Automatic backup to Google Drive", free: false, premium: true },
   ] },
   { stage: "In 4 to 6 months", rows: [
     { name: "Sync across your devices", free: false, premium: true },
     { name: "Location reminders, at home or at work", free: false, premium: true },
-    { name: "Subtasks and checklists", free: false, premium: true },
     { name: "Advanced repeat, like every 2nd Monday", free: false, premium: true },
     { name: "More voices and voice styles", free: false, premium: true },
     { name: "Themes and custom sounds", free: false, premium: true },

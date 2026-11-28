@@ -256,6 +256,28 @@
     if (en[0].isIntersecting) { pts.classList.add("go"); io.disconnect(); }
   }, { threshold: 0.4 }).observe(pts);
 
+  // Free vs Premium table, from ROADMAP in config.js.
+  (function () {
+    const table = document.getElementById("roadtable");
+    if (!table || typeof ROADMAP === "undefined") return;
+    const cell = (v, plan) => {
+      const td = document.createElement("td"); td.className = plan;
+      if (typeof v === "string") { td.textContent = v; td.classList.add("txt"); }
+      else { td.classList.add(v ? "yes" : "no"); td.textContent = v ? "\u2713" : "\u2014"; td.setAttribute("aria-label", v ? "Included" : "Not included"); }
+      return td;
+    };
+    ROADMAP.forEach((s) => {
+      const body = table.createTBody();
+      const sr = body.insertRow(); const sh = document.createElement("th");
+      sh.colSpan = 3; sh.scope = "colgroup"; sh.className = "stage"; sh.textContent = s.stage; sr.appendChild(sh);
+      s.rows.forEach((r) => {
+        const tr = body.insertRow();
+        const n = document.createElement("th"); n.scope = "row"; n.textContent = r.name; tr.appendChild(n);
+        tr.appendChild(cell(r.free, "free")); tr.appendChild(cell(r.premium, "prem"));
+      });
+    });
+  })();
+
   // Updates dialog: fixed, open and coming, from the UPDATES lists in config.js.
   (function () {
     const dlg = document.getElementById("updates");
@@ -269,38 +291,11 @@
     };
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const fmt = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? +m[3] + " " + MONTHS[+m[2] - 1] : ""; };
-    const roadCount = typeof ROADMAP === "undefined" ? 0 : ROADMAP.reduce((n, s) => n + s.rows.length, 0);
-    tabs.forEach((t) => { t.querySelector("b").textContent = t.dataset.tab === "roadmap" ? roadCount : (UPDATES[t.dataset.tab] || []).length; });
-    function mark(v) {
-      const td = document.createElement("td");
-      if (typeof v === "string") { td.textContent = v; td.className = "txt"; }
-      else { td.className = v ? "yes" : "no"; td.textContent = v ? "\u2713" : "\u2014"; td.setAttribute("aria-label", v ? "Included" : "Not included"); }
-      return td;
-    }
-    function showRoadmap() {
-      const li = document.createElement("li"); li.className = "roadli";
-      const table = document.createElement("table"); table.className = "road";
-      const head = table.createTHead().insertRow();
-      ["Feature", "Free", "Premium"].forEach((h) => { const th = document.createElement("th"); th.scope = "col"; th.textContent = h; head.appendChild(th); });
-      ROADMAP.forEach((s) => {
-        const body = table.createTBody();
-        const sr = body.insertRow(); const sh = document.createElement("th");
-        sh.colSpan = 3; sh.scope = "colgroup"; sh.className = "stage"; sh.textContent = s.stage; sr.appendChild(sh);
-        s.rows.forEach((r) => {
-          const tr = body.insertRow();
-          const n = document.createElement("th"); n.scope = "row"; n.textContent = r.name; tr.appendChild(n);
-          tr.appendChild(mark(r.free)); tr.appendChild(mark(r.premium));
-        });
-      });
-      const note = document.createElement("span"); note.className = "roadnote";
-      note.textContent = "Plans can change as we hear from testers. Reminders themselves stay free.";
-      li.appendChild(table); li.appendChild(note); list.appendChild(li);
-    }
+    tabs.forEach((t) => { t.querySelector("b").textContent = (UPDATES[t.dataset.tab] || []).length; });
     function show(key) {
       tabs.forEach((t) => { const on = t.dataset.tab === key; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
       list.setAttribute("aria-labelledby", "uptab-" + key);
       list.textContent = "";
-      if (key === "roadmap") { showRoadmap(); list.scrollTop = 0; return; }
       const items = UPDATES[key] || [];
       if (!items.length) {
         const li = document.createElement("li"); li.className = "none"; li.textContent = empty[key]; list.appendChild(li); return;
@@ -326,23 +321,22 @@
       });
     });
     let opener = null;
-    function open(e, key) {
+    function open(e) {
       if (e && e.preventDefault) e.preventDefault();
       opener = document.activeElement;
-      show(key || "fixed");
+      show("fixed");
       if (!dlg.open) dlg.showModal();
       document.documentElement.classList.add("noscroll");
     }
     function close() { if (dlg.open) dlg.close(); }
     dlg.addEventListener("close", () => {
       document.documentElement.classList.remove("noscroll");
-      if (location.hash === "#updates" || location.hash === "#roadmap") history.replaceState(null, "", location.pathname + location.search);
+      if (location.hash === "#updates") history.replaceState(null, "", location.pathname + location.search);
       if (opener && opener.focus) opener.focus();
     });
     dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
     dlg.querySelector("[data-close-updates]").addEventListener("click", close);
     document.querySelectorAll("[data-open-updates]").forEach((a) => a.addEventListener("click", open));
     if (location.hash === "#updates") open();
-    if (location.hash === "#roadmap") open(null, "roadmap");
   })();
 })();

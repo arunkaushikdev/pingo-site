@@ -575,19 +575,26 @@ html.noscroll { overflow: hidden; }
 .updlg-list li span { color: #a9c6b8; font-size: .9rem; line-height: 1.45; }
 .updlg-list li em { justify-self: start; margin-top: 4px; padding: 3px 10px; border-radius: 999px; background: rgba(254,216,57,.14); color: var(--bell); font: 600 .75rem var(--font); }
 .updlg-list li.none { background: transparent; border: 1.5px dashed #2c6b55; color: #7fa392; font-size: .9rem; }
-.updlg-list li.roadli { padding: 4px 4px 10px; background: transparent; gap: 12px; }
-.road { width: 100%; border-collapse: collapse; font-size: .88rem; }
-.road thead th { position: sticky; top: 0; z-index: 1; padding: 8px 8px; background: #072a21; color: #a9c6b8; font: 600 .78rem var(--font); text-align: center; border-bottom: 1px solid #14493a; }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; }
+.plan { padding: 22px 24px; border-radius: 22px; border: 1px solid #14493a; background: #0a3228; }
+.plan h3 { font: 800 1.35rem var(--display); letter-spacing: -.01em; }
+.plan p { margin-top: 6px; color: #a9c6b8; font-size: .95rem; line-height: 1.5; }
+.plan.prem { background: linear-gradient(160deg, #3a3a12, #0f3b2c 70%); border-color: #8a7a1c; }
+.plan.prem h3 { color: var(--bell); }
+.road-wrap { margin-top: 20px; border: 1px solid #14493a; border-radius: 22px; overflow: hidden; background: #072a21; }
+.road { width: 100%; border-collapse: collapse; }
+.road thead th { padding: 16px 18px; background: #0a3228; color: #a9c6b8; font: 700 .85rem var(--font); text-align: center; border-bottom: 1px solid #14493a; }
 .road thead th:first-child { text-align: left; }
-.road th.stage { padding: 16px 12px 6px; text-align: left; color: var(--bell); font: 700 .8rem var(--font); }
-.road tbody th[scope="row"] { padding: 9px 12px; text-align: left; font-weight: 600; color: #eaf6ee; background: #0f3b2c; border-top: 2px solid #072a21; }
-.road td { width: 76px; padding: 9px 6px; text-align: center; background: #0f3b2c; border-top: 2px solid #072a21; }
-.road td.yes { color: #7be0a4; font-weight: 700; }
-.road td.no { color: #5f8576; }
-.road td.txt { color: #cfe6d8; font-size: .78rem; }
-.road tbody tr:has(th[scope="row"]) th:first-child { border-radius: 10px 0 0 10px; }
-.road tbody tr:has(th[scope="row"]) td:last-child { border-radius: 0 10px 10px 0; }
-.roadnote { color: #7fa392; font-size: .82rem; padding: 0 12px; }
+.road thead th.prem { color: var(--bell); }
+.road th.stage { padding: 22px 18px 8px; text-align: left; color: var(--bell); font: 800 .85rem var(--font); }
+.road tbody th[scope="row"] { padding: 12px 18px; text-align: left; font-weight: 600; color: #eaf6ee; border-top: 1px solid #0f3b2c; }
+.road td { width: 150px; padding: 12px 10px; text-align: center; border-top: 1px solid #0f3b2c; font-size: 1.05rem; }
+.road td.prem { background: rgba(254,216,57,.06); }
+.road td.yes { color: #7be0a4; font-weight: 800; }
+.road td.no { color: #4d7565; }
+.road td.txt { color: #cfe6d8; font-size: .85rem; font-weight: 600; }
+.road td.prem.txt { color: var(--bell); }
+@media (max-width: 700px) { .plans { grid-template-columns: 1fr; } .road td { width: 78px; } .road thead th, .road tbody th[scope="row"] { padding-inline: 12px; } .road td.txt { font-size: .75rem; } }
 @media (max-width: 560px) { .updlg { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 26px 26px 0 0; height: 82vh; } }
 @media (prefers-reduced-motion: reduce) { .updlg[open] { animation: none; } }
 
