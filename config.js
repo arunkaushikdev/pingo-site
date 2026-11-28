@@ -67,6 +67,7 @@ const UPDATES = {
     { date: "2026-11-28", title: "Lock-screen popup on some Xiaomi (MIUI) phones", note: "We are checking that the full-screen popup shows up reliably. If it does not, open Settings in Pingo, then Make sure reminders arrive, and allow everything listed there.", tag: "Looking into it" },
   ],
   coming: [
+    { date: "2026-11-28", title: "Update card inside the app", note: "When a new version is ready, Pingo shows a small card to update and restart, and Settings has a Check for updates button.", tag: "Next build" },
     { date: "2026-11-28", title: "Work days only", note: "Pick the days a daily reminder should come, for example Mon to Fri. Suggested by a tester.", tag: "Next build" },
   ],
 };
