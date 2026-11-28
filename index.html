@@ -21,7 +21,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Pingo","url":"https://arunkaushikdev.github.io/pingo-site/","description":"Pingo is an offline Android reminder app."}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Pingo","operatingSystem":"ANDROID","applicationCategory":"ProductivityApplication","url":"https://arunkaushikdev.github.io/pingo-site/","image":"https://arunkaushikdev.github.io/pingo-site/assets/icon-512.png","author":{"@type":"Person","name":"Arun Datt Kaushik"}}</script>
   <link rel="preload" href="assets/fonts/display-800.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261128a">
+  <link rel="stylesheet" href="styles.css?v=20261128b">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
       <a href="#day">A day with Pingo</a>
       <a href="#why">Why join</a>
       <a href="#wall">Wall of thanks</a>
-      <a href="#updates">Updates</a>
+      <a href="#updates" data-open-updates>Updates</a>
       <a href="#faq">FAQ</a>
       <a class="btn mini" href="#join">Join the test</a>
     </nav>
@@ -360,19 +360,6 @@
 </section>
 
 <!-- FAQ ------------------------------------------------------------->
-<!-- UPDATES --------------------------------------------------------->
-<section class="night sec" id="updates">
-  <div class="wrap">
-    <h2>What we fixed, what is open, what is next</h2>
-    <p class="lead">Every report from a tester ends up here, so you can see it was heard.</p>
-    <div class="upgrid">
-      <div class="upcol" data-up="fixed"><h3><i class="dot ok"></i>Fixed</h3><ul></ul></div>
-      <div class="upcol" data-up="open"><h3><i class="dot bug"></i>Open bugs</h3><ul></ul></div>
-      <div class="upcol" data-up="coming"><h3><i class="dot new"></i>Coming next</h3><ul></ul></div>
-    </div>
-  </div>
-</section>
-
 <section class="night sec" id="faq">
   <div class="wrap faq-grid">
     <h2>Questions</h2>
@@ -410,7 +397,7 @@
     </div>
     <nav class="f-col" aria-label="The test">
       <h4>The test</h4>
-      <a href="#day">A day with Pingo</a><a href="#why">Why join</a><a href="#join">How to join</a><a href="#wall">Wall of Thanks</a><a href="#faq">Questions</a>
+      <a href="#day">A day with Pingo</a><a href="#why">Why join</a><a href="#join">How to join</a><a href="#wall">Wall of Thanks</a><a href="#updates" data-open-updates>Updates</a><a href="#faq">Questions</a>
     </nav>
     <nav class="f-col" aria-label="Legal">
       <h4>Legal</h4>
@@ -429,7 +416,21 @@
 
 <div class="dock" id="dock"><a class="btn primary" href="#join">Join the closed test</a></div>
 
-<script src="config.js?v=20261128a"></script>
-<script src="app.js?v=20261128a"></script>
+<dialog class="updlg" id="updates" aria-labelledby="updTitle">
+  <div class="updlg-head">
+    <h2 id="updTitle">Updates</h2>
+    <button type="button" class="updlg-x" aria-label="Close" data-close-updates>&times;</button>
+  </div>
+  <p class="updlg-sub">Every report from a tester ends up here, so you can see it was heard.</p>
+  <div class="updlg-tabs" role="tablist" aria-label="Update type">
+    <button type="button" role="tab" id="uptab-fixed" aria-selected="true" aria-controls="uppanel" data-tab="fixed">Fixed <b></b></button>
+    <button type="button" role="tab" id="uptab-open" aria-selected="false" aria-controls="uppanel" data-tab="open" tabindex="-1">Open bugs <b></b></button>
+    <button type="button" role="tab" id="uptab-coming" aria-selected="false" aria-controls="uppanel" data-tab="coming" tabindex="-1">Coming next <b></b></button>
+  </div>
+  <ul class="updlg-list" id="uppanel" role="tabpanel" aria-live="polite"></ul>
+</dialog>
+
+<script src="config.js?v=20261128b"></script>
+<script src="app.js?v=20261128b"></script>
 </body>
 </html>

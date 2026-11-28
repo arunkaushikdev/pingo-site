@@ -256,42 +256,65 @@
     if (en[0].isIntersecting) { pts.classList.add("go"); io.disconnect(); }
   }, { threshold: 0.4 }).observe(pts);
 
-  // Updates: fixed, open and coming, from the UPDATES lists in config.js.
+  // Updates dialog: fixed, open and coming, from the UPDATES lists in config.js.
   (function () {
-    if (typeof UPDATES === "undefined") return;
+    const dlg = document.getElementById("updates");
+    if (!dlg || typeof UPDATES === "undefined") return;
+    const list = document.getElementById("uppanel");
+    const tabs = [...dlg.querySelectorAll("[data-tab]")];
     const empty = {
       fixed: "Nothing yet. Fixes will be listed here as they ship.",
       open: "No known bugs right now.",
       coming: "Nothing planned yet. Tell us what you would like to see.",
     };
-    const SHOW = 5, MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const fmt = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? +m[3] + " " + MONTHS[+m[2] - 1] : ""; };
-    document.querySelectorAll("[data-up]").forEach((col) => {
-      const key = col.dataset.up, ul = col.querySelector("ul"), items = UPDATES[key] || [];
+    tabs.forEach((t) => { t.querySelector("b").textContent = (UPDATES[t.dataset.tab] || []).length; });
+    function show(key) {
+      tabs.forEach((t) => { const on = t.dataset.tab === key; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
+      list.setAttribute("aria-labelledby", "uptab-" + key);
+      list.textContent = "";
+      const items = UPDATES[key] || [];
       if (!items.length) {
-        const li = document.createElement("li"); li.className = "none"; li.textContent = empty[key]; ul.appendChild(li); return;
+        const li = document.createElement("li"); li.className = "none"; li.textContent = empty[key]; list.appendChild(li); return;
       }
-      const made = items.map((it, i) => {
+      items.forEach((it) => {
         const li = document.createElement("li");
-        if (i >= SHOW) li.hidden = true;
         const b = document.createElement("b"); b.textContent = it.title; li.appendChild(b);
         if (it.note) { const p = document.createElement("span"); p.textContent = it.note; li.appendChild(p); }
         const when = fmt(it.date);
-        if (it.tag || when) {
-          const t = document.createElement("em");
-          t.textContent = [it.tag, when].filter(Boolean).join(" · ");
-          li.appendChild(t);
-        }
-        ul.appendChild(li);
-        return li;
+        if (it.tag || when) { const t = document.createElement("em"); t.textContent = [it.tag, when].filter(Boolean).join(" · "); li.appendChild(t); }
+        list.appendChild(li);
       });
-      if (items.length > SHOW) {
-        const more = document.createElement("button");
-        more.type = "button"; more.className = "upmore";
-        more.textContent = "Show " + (items.length - SHOW) + " more";
-        more.addEventListener("click", () => { made.forEach((li) => (li.hidden = false)); more.remove(); });
-        col.appendChild(more);
-      }
+      list.scrollTop = 0;
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => show(t.dataset.tab));
+      t.addEventListener("keydown", (e) => {
+        const n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!n) return;
+        e.preventDefault();
+        const next = tabs[(i + n + tabs.length) % tabs.length];
+        next.focus(); show(next.dataset.tab);
+      });
     });
+    let opener = null;
+    function open(e) {
+      if (e) e.preventDefault();
+      opener = document.activeElement;
+      show("fixed");
+      if (!dlg.open) dlg.showModal();
+      document.documentElement.classList.add("noscroll");
+    }
+    function close() { if (dlg.open) dlg.close(); }
+    dlg.addEventListener("close", () => {
+      document.documentElement.classList.remove("noscroll");
+      if (location.hash === "#updates") history.replaceState(null, "", location.pathname + location.search);
+      if (opener && opener.focus) opener.focus();
+    });
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
+    dlg.querySelector("[data-close-updates]").addEventListener("click", close);
+    document.querySelectorAll("[data-open-updates]").forEach((a) => a.addEventListener("click", open));
+    if (location.hash === "#updates") open();
   })();
 })();
