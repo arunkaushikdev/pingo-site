@@ -49,6 +49,8 @@ const TESTERS = [
 const UPDATES = {
   // Newest first. date is YYYY-MM-DD. Times are IST. These were fixed while we built and tried the app, before the closed test began.
   fixed: [
+    { date: "2026-11-28T21:51:19+05:30", title: "Read aloud looked on when voice reading was off", note: "On a new reminder the Read aloud switch said on even though Voice reading was off in Settings. It now shows the real state, and turning it on there switches voice on for that priority.", tag: "Next build" },
+    { date: "2026-11-28T21:48:38+05:30", title: "Save button sat too close to the navigation bar", note: "The Save button on the task sheet now has room above the Android buttons, and the gap between Delete and Save is smaller.", tag: "Next build" },
     { date: "2026-11-28T21:24:00+05:30", title: "Could not pick an exact minute, like 10:02", note: "Time pickers only offered 5 minute steps, so 10:02 became 10:00. You can now type any minute, in Every few hours and everywhere else.", tag: "Next build" },
     { date: "2026-11-19T22:58:41+05:30", title: "Tab labels disappeared on the selected tab", note: "The Upcoming and Done toggle on Home hid the text of the tab you had chosen." },
     { date: "2026-11-19T23:14:58+05:30", title: "Keyboard covered the name and birthday fields", note: "On the welcome tour, the fields now slide up and stay visible above the keyboard." },
