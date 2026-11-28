@@ -47,19 +47,19 @@ const TESTERS = [
  * title: a short line. note: one or two sentences. tag: optional small label, for example "Next build" or "Fixed in 1.0.2".
  */
 const UPDATES = {
-  // Newest first. date is YYYY-MM-DD. These were fixed while we built and tried the app, before the closed test began.
+  // Newest first. date is YYYY-MM-DD. Times are IST. These were fixed while we built and tried the app, before the closed test began.
   fixed: [
-    { date: "2026-11-28", title: "Could not pick an exact minute, like 10:02", note: "Time pickers only offered 5 minute steps, so 10:02 became 10:00. You can now type any minute, in Every few hours and everywhere else.", tag: "Next build" },
-    { date: "2026-11-19", title: "Tab labels disappeared on the selected tab", note: "The Upcoming and Done toggle on Home hid the text of the tab you had chosen." },
-    { date: "2026-11-19", title: "Keyboard covered the name and birthday fields", note: "On the welcome tour, the fields now slide up and stay visible above the keyboard." },
-    { date: "2026-11-19", title: "Name and birthday did not show on Home", note: "What you entered in the tour was saved but not shown. The greeting and the birthday reminder now work." },
-    { date: "2026-11-19", title: "Focus timer started one minute late", note: "A 30 minute focus session showed 31 minutes right after you started it." },
-    { date: "2026-11-19", title: "The birthday reminder could not be deleted", note: "Deleting it now turns the yearly reminder off instead of bringing it back. It also stays out of your lists until the day before." },
-    { date: "2026-11-19", title: "The Up next card could not be deleted", note: "Press and hold it, or tap the more button, to open delete and undo." },
-    { date: "2026-11-19", title: "Task cards were too big", note: "Smaller cards, and the priority bar now sits on the left edge, following the curve of the card." },
-    { date: "2026-11-19", title: "Empty Done tab showed nothing", note: "The friendly empty message was being hidden. It shows again." },
-    { date: "2026-11-19", title: "Easier setup on Xiaomi and Poco phones", note: "Pingo asks once to allow Autostart and has shortcuts to the right permission screens." },
-    { date: "2026-11-18", title: "Add task screen did not appear properly", note: "The screen for a new reminder is visible again." },
+    { date: "2026-11-28T21:24:00+05:30", title: "Could not pick an exact minute, like 10:02", note: "Time pickers only offered 5 minute steps, so 10:02 became 10:00. You can now type any minute, in Every few hours and everywhere else.", tag: "Next build" },
+    { date: "2026-11-19T22:58:41+05:30", title: "Tab labels disappeared on the selected tab", note: "The Upcoming and Done toggle on Home hid the text of the tab you had chosen." },
+    { date: "2026-11-19T23:14:58+05:30", title: "Keyboard covered the name and birthday fields", note: "On the welcome tour, the fields now slide up and stay visible above the keyboard." },
+    { date: "2026-11-19T23:09:42+05:30", title: "Name and birthday did not show on Home", note: "What you entered in the tour was saved but not shown. The greeting and the birthday reminder now work." },
+    { date: "2026-11-19T23:05:38+05:30", title: "Focus timer started one minute late", note: "A 30 minute focus session showed 31 minutes right after you started it." },
+    { date: "2026-11-19T23:25:54+05:30", title: "The birthday reminder could not be deleted", note: "Deleting it now turns the yearly reminder off instead of bringing it back. It also stays out of your lists until the day before." },
+    { date: "2026-11-19T23:28:30+05:30", title: "The Up next card could not be deleted", note: "Press and hold it, or tap the more button, to open delete and undo." },
+    { date: "2026-11-19T23:23:16+05:30", title: "Task cards were too big", note: "Smaller cards, and the priority bar now sits on the left edge, following the curve of the card." },
+    { date: "2026-11-19T22:49:29+05:30", title: "Empty Done tab showed nothing", note: "The friendly empty message was being hidden. It shows again." },
+    { date: "2026-11-19T16:43:30+05:30", title: "Easier setup on Xiaomi and Poco phones", note: "Pingo asks once to allow Autostart and has shortcuts to the right permission screens." },
+    { date: "2026-11-18T10:43:54+05:30", title: "Add task screen did not appear properly", note: "The screen for a new reminder is visible again." },
   ],
   open: [
     { date: "2026-11-28", title: "Lock-screen popup on some Xiaomi (MIUI) phones", note: "We are checking that the full-screen popup shows up reliably. If it does not, open Settings in Pingo, then Make sure reminders arrive, and allow everything listed there.", tag: "Looking into it" },

@@ -290,13 +290,21 @@
       coming: "Nothing planned yet. Tell us what you would like to see.",
     };
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    const fmt = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? +m[3] + " " + MONTHS[+m[2] - 1] : ""; };
+    const fmt = (d) => {
+      const m = /^(\d{4})-(\d{2})-(\d{2})(T[\d:]+([+-]\d{2}:\d{2}|Z))?$/.exec(d || "");
+      if (!m) return "";
+      if (!m[4]) return +m[3] + " " + MONTHS[+m[2] - 1];
+      const t = new Date(d);
+      const p = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true }).formatToParts(t);
+      const g = (k) => (p.find((x) => x.type === k) || {}).value;
+      return g("day") + " " + g("month") + ", " + g("hour") + ":" + g("minute") + " " + String(g("dayPeriod")).toLowerCase() + " IST";
+    };
     tabs.forEach((t) => { t.querySelector("b").textContent = (UPDATES[t.dataset.tab] || []).length; });
     function show(key) {
       tabs.forEach((t) => { const on = t.dataset.tab === key; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
       list.setAttribute("aria-labelledby", "uptab-" + key);
       list.textContent = "";
-      const items = UPDATES[key] || [];
+      const items = (UPDATES[key] || []).slice().sort((x, y) => new Date(y.date) - new Date(x.date));
       if (!items.length) {
         const li = document.createElement("li"); li.className = "none"; li.textContent = empty[key]; list.appendChild(li); return;
       }
