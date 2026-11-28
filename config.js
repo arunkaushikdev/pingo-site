@@ -67,3 +67,38 @@ const UPDATES = {
     { date: "2026-11-28", title: "Work days only", note: "Pick the days a daily reminder should come, for example Mon to Fri. Suggested by a tester.", tag: "Next build" },
   ],
 };
+
+// Roadmap table shown in the Updates dialog. free / premium: true = included, false = not included, or a short text.
+const ROADMAP = [
+  { stage: "Available now", rows: [
+    { name: "Unlimited reminders, priorities, snooze", free: true, premium: true },
+    { name: "Daily and weekly repeat", free: true, premium: true },
+    { name: "Voice reading, Pingo speaks the reminder", free: true, premium: true },
+    { name: "Templates and adding a task by voice", free: true, premium: true },
+    { name: "Home widget, Focus timer, quiet hours", free: true, premium: true },
+    { name: "Backup and restore, progress", free: true, premium: true },
+    { name: "Custom repeat, every N days", free: false, premium: true },
+  ] },
+  { stage: "Next build", rows: [
+    { name: "Work days only, for example Mon to Fri", free: true, premium: true },
+    { name: "Update available card inside the app", free: true, premium: true },
+  ] },
+  { stage: "In 2 to 3 months", rows: [
+    { name: "Vacation mode, pause all reminders", free: true, premium: true },
+    { name: "Search, tags and lists", free: true, premium: true },
+    { name: "Week and calendar view", free: true, premium: true },
+    { name: "Automatic backup to Google Drive", free: true, premium: true },
+    { name: "Hindi and Hinglish app", free: true, premium: true },
+    { name: "Ads", free: "Few, small", premium: "None" },
+  ] },
+  { stage: "In 4 to 6 months", rows: [
+    { name: "Sync across your devices", free: false, premium: true },
+    { name: "Location reminders, at home or at work", free: false, premium: true },
+    { name: "Subtasks and checklists", free: false, premium: true },
+    { name: "Advanced repeat, like every 2nd Monday", free: false, premium: true },
+    { name: "More voices and voice styles", free: false, premium: true },
+    { name: "Themes and custom sounds", free: false, premium: true },
+    { name: "Detailed stats and streak history", free: false, premium: true },
+    { name: "Shared lists with family", free: false, premium: true },
+  ] },
+];
