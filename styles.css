@@ -561,3 +561,6 @@ footer { position: relative; overflow: hidden; background: #01140f; color: #a9c6
 .upcol li em { justify-self: start; margin-top: 4px; padding: 3px 10px; border-radius: 999px; background: rgba(254,216,57,.14); color: var(--bell); font: 600 .75rem var(--font); }
 .upcol li.none { background: transparent; border: 1.5px dashed #2c6b55; color: #7fa392; font-size: .9rem; }
 @media (max-width: 860px) { .upgrid { grid-template-columns: 1fr; } }
+.upcol li[hidden] { display: none; }
+.upmore { margin-top: 14px; padding: 10px 16px; border-radius: 999px; border: 1.5px solid #2c6b55; background: transparent; color: #cfe6d8; font: 600 .9rem var(--font); cursor: pointer; }
+.upmore:hover { border-color: var(--bell); color: var(--bell); }

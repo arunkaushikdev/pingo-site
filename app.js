@@ -256,7 +256,7 @@
     if (en[0].isIntersecting) { pts.classList.add("go"); io.disconnect(); }
   }, { threshold: 0.4 }).observe(pts);
 
-  // Updates: fixed, open and coming, from CONFIG-style lists in config.js.
+  // Updates: fixed, open and coming, from the UPDATES lists in config.js.
   (function () {
     if (typeof UPDATES === "undefined") return;
     const empty = {
@@ -264,18 +264,34 @@
       open: "No known bugs right now.",
       coming: "Nothing planned yet. Tell us what you would like to see.",
     };
+    const SHOW = 5, MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const fmt = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? +m[3] + " " + MONTHS[+m[2] - 1] : ""; };
     document.querySelectorAll("[data-up]").forEach((col) => {
       const key = col.dataset.up, ul = col.querySelector("ul"), items = UPDATES[key] || [];
       if (!items.length) {
         const li = document.createElement("li"); li.className = "none"; li.textContent = empty[key]; ul.appendChild(li); return;
       }
-      items.forEach((it) => {
+      const made = items.map((it, i) => {
         const li = document.createElement("li");
+        if (i >= SHOW) li.hidden = true;
         const b = document.createElement("b"); b.textContent = it.title; li.appendChild(b);
         if (it.note) { const p = document.createElement("span"); p.textContent = it.note; li.appendChild(p); }
-        if (it.tag) { const t = document.createElement("em"); t.textContent = it.tag; li.appendChild(t); }
+        const when = fmt(it.date);
+        if (it.tag || when) {
+          const t = document.createElement("em");
+          t.textContent = [it.tag, when].filter(Boolean).join(" · ");
+          li.appendChild(t);
+        }
         ul.appendChild(li);
+        return li;
       });
+      if (items.length > SHOW) {
+        const more = document.createElement("button");
+        more.type = "button"; more.className = "upmore";
+        more.textContent = "Show " + (items.length - SHOW) + " more";
+        more.addEventListener("click", () => { made.forEach((li) => (li.hidden = false)); more.remove(); });
+        col.appendChild(more);
+      }
     });
   })();
 })();
