@@ -41,3 +41,17 @@ const CONFIG = {
 const TESTERS = [
   // { id: "riya-s", name: "Riya Sharma", role: "Student", org: "Delhi University", link: "https://www.linkedin.com/in/..." },
 ];
+
+/*
+ * The Updates section. Edit these lists whenever something changes.
+ * title: a short line. note: one or two sentences. tag: optional small label, for example "Next build" or "Fixed in 1.0.2".
+ */
+const UPDATES = {
+  fixed: [],
+  open: [
+    { title: "Lock-screen popup on some Xiaomi (MIUI) phones", note: "We are checking that the full-screen popup shows up reliably. If it does not, open Settings in Pingo, then Make sure reminders arrive, and allow everything listed there.", tag: "Looking into it" },
+  ],
+  coming: [
+    { title: "Work days only", note: "Pick the days a daily reminder should come, for example Mon to Fri. Suggested by a tester.", tag: "Next build" },
+  ],
+};

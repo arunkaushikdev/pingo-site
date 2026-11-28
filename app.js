@@ -255,4 +255,27 @@
   new IntersectionObserver((en, io) => {
     if (en[0].isIntersecting) { pts.classList.add("go"); io.disconnect(); }
   }, { threshold: 0.4 }).observe(pts);
+
+  // Updates: fixed, open and coming, from CONFIG-style lists in config.js.
+  (function () {
+    if (typeof UPDATES === "undefined") return;
+    const empty = {
+      fixed: "Nothing yet. Fixes will be listed here as they ship.",
+      open: "No known bugs right now.",
+      coming: "Nothing planned yet. Tell us what you would like to see.",
+    };
+    document.querySelectorAll("[data-up]").forEach((col) => {
+      const key = col.dataset.up, ul = col.querySelector("ul"), items = UPDATES[key] || [];
+      if (!items.length) {
+        const li = document.createElement("li"); li.className = "none"; li.textContent = empty[key]; ul.appendChild(li); return;
+      }
+      items.forEach((it) => {
+        const li = document.createElement("li");
+        const b = document.createElement("b"); b.textContent = it.title; li.appendChild(b);
+        if (it.note) { const p = document.createElement("span"); p.textContent = it.note; li.appendChild(p); }
+        if (it.tag) { const t = document.createElement("em"); t.textContent = it.tag; li.appendChild(t); }
+        ul.appendChild(li);
+      });
+    });
+  })();
 })();
