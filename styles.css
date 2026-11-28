@@ -234,6 +234,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.03
 .t-pri { grid-column: 4 / 7; grid-row: 2 / 4; border-radius: 30px; }
 .t-off { grid-column: 1 / 4; background: var(--bell); border-color: var(--bell); color: #02221d; justify-content: flex-end; }
 .t-off p { color: #3b3200; }
+.t-days { grid-column: 1 / 7; }
+.daysrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 18px; }
+.daysrow span { padding: 9px 16px; border-radius: 999px; background: var(--bell); color: #02221d; font: 700 .9rem var(--font); }
+.daysrow span.off { background: transparent; color: #7fa392; border: 1.5px dashed #2c6b55; text-decoration: line-through; }
 .num { font: 800 clamp(5rem, 11vw, 9rem)/.8 var(--display); letter-spacing: -.06em; color: #02221d !important; max-width: none !important; }
 .points { margin-top: auto; padding-top: 18px; display: grid; gap: 0; position: relative; }
 .points::before { content: ""; position: absolute; left: 7px; top: 22px; bottom: 22px; width: 2px; background: #1d5a47; }
