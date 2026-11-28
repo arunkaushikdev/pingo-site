@@ -49,6 +49,7 @@ const TESTERS = [
 const UPDATES = {
   // Newest first. date is YYYY-MM-DD. These were fixed while we built and tried the app, before the closed test began.
   fixed: [
+    { date: "2026-11-28", title: "Could not pick an exact minute, like 10:02", note: "Time pickers only offered 5 minute steps, so 10:02 became 10:00. You can now type any minute, in Every few hours and everywhere else.", tag: "Next build" },
     { date: "2026-11-19", title: "Tab labels disappeared on the selected tab", note: "The Upcoming and Done toggle on Home hid the text of the tab you had chosen." },
     { date: "2026-11-19", title: "Keyboard covered the name and birthday fields", note: "On the welcome tour, the fields now slide up and stay visible above the keyboard." },
     { date: "2026-11-19", title: "Name and birthday did not show on Home", note: "What you entered in the tour was saved but not shown. The greeting and the birthday reminder now work." },
